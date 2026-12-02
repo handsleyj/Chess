@@ -14,6 +14,8 @@ public:
     void run();
     Turn getCurrentTurn();
     void changeTurn();
+    bool makeMove(Coordinate start, Coordinate end);
+    Board &getBoard();
 
 private:
     Board board;

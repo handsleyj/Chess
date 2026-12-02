@@ -1,4 +1,5 @@
 #include "..\include\Renderer.h"
+#include "..\include\Game.h"
 
 Renderer::Renderer(unsigned int windowSize)
     : window(sf::VideoMode({windowSize, windowSize}), "Chess"),
@@ -70,7 +71,7 @@ Renderer::Renderer(unsigned int windowSize)
     }
 }
 
-void Renderer::run(Board &board) {
+void Renderer::run(Game &game) {
     this->window.setVerticalSyncEnabled(true);
 
     while (this->window.isOpen()) {
@@ -87,7 +88,7 @@ void Renderer::run(Board &board) {
 
                     Coordinate mouseCoordinate = this->screenToBoard(mousePosition);
 
-                    Piece *pieceToMove = board.getPieceFromCoordinate(mouseCoordinate);
+                    Piece *pieceToMove = game.getBoard().getPieceFromCoordinate(mouseCoordinate);
 
                     if (pieceToMove != nullptr) {
                         this->draggedPiece = pieceToMove;
@@ -109,7 +110,7 @@ void Renderer::run(Board &board) {
                     sf::Vector2i mousePosition = sf::Mouse::getPosition(this->window);
                     Coordinate dest = this->screenToBoard(mousePosition);
 
-                    board.movePiece(this->draggedFrom, dest);
+                    game.makeMove(this->draggedFrom, dest);
 
                     this->draggedPiece = nullptr;
                 }
@@ -146,7 +147,7 @@ void Renderer::run(Board &board) {
             };
         }
 
-        this->drawPieces(board);
+        this->drawPieces(game.getBoard());
         this->window.display();
     }
 } 

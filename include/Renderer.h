@@ -3,6 +3,8 @@
 #include "Board.h"
 #include <SFML/Graphics.hpp>
 
+class Game;
+
 #define BOARD_SIZE 640.0f
 #define BOARD_DIMENSION 8
 #define SQUARE_SIZE (BOARD_SIZE / BOARD_DIMENSION)
@@ -10,7 +12,7 @@
 class Renderer {
 public:
     Renderer(unsigned int windowSize = 800);
-    void run(Board &board);
+    void run(Game &game);
     void drawBoard();
     void drawPieces(Board &board);
     sf::Vector2f boardToScreen(int row, int col) const;
